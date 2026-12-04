@@ -1,5 +1,3 @@
-version: "3"
-
 services:
   db:
     image: postgres:12.0-alpine
@@ -15,6 +13,7 @@ services:
     image: django_app
     volumes:
       - ./backend_main_django:/code
+      - media_data:/media
     environment: 
       SECRET_KEY: ${WEB_SECRET_KEY-REPLACE_ME}
       DEBUG: ${WEB_DEBUG-TRUE}
@@ -27,3 +26,4 @@ services:
 
 volumes:
   db_data:
+  media_data:
