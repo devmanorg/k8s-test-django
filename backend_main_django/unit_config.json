@@ -8,20 +8,12 @@
     "routes": {
         "app": [
             {
-                "match": {
-                    "uri": "/static/*"
-                },
-                "action": {
-                    "share": "/"
-                }
+                "match": { "uri": "/static/*" },
+                "action": { "share": "$uri" }
             },
             {
-                "match": {
-                    "uri": "/media/*"
-                },
-                "action": {
-                    "share": "/"
-                }
+                "match": { "uri": "/media/*" },
+                "action": { "share": "$uri" }
             },
             {
                 "action": {
@@ -32,11 +24,11 @@
     },
     "applications":{
        "app": {
-            "type":"python 3.9",
+            "type":"python 3.12",
             "path":"/webapp/src/",
             "module":"webapp.wsgi",
             "environment": {
-                "DJANGO_SETTINGS_MODULE": "webapp.settings",
+                "DJANGO_SETTINGS_MODULE": "webapp.settings"
             }
         }
     }
